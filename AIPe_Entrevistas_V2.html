@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIPe V3.2</title><style>body{font:16px system-ui;background:#edf3f8;color:#17365d;margin:0}header{background:#17365d;color:white;padding:20px;text-align:center}main{max-width:680px;margin:auto;padding:14px}section{background:white;border-radius:12px;padding:18px;margin-bottom:14px}label{display:block;margin:12px 0 5px}input,select,button{font:inherit;padding:12px;border-radius:8px;box-sizing:border-box;width:100%;border:1px solid #b6c6d5}button{background:#17365d;color:white;margin-top:10px;cursor:pointer}button:disabled{opacity:.45}#start,#pause.resuming{background:#2563eb}#pause{background:#a66c08}#stop{background:#16803d}#retry{background:white;color:#17365d}#list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#list button{font-size:12px;padding:8px 2px;margin:0;min-height:48px;color:#17365d;background:#fff1cc;overflow-wrap:anywhere}#list button.saved{background:#e2f2e6;color:#22683a}#list button.pending{background:#dbeafe;color:#174b89}#list button[aria-current=true]{outline:2px solid #17365d;outline-offset:1px}#list button small{display:block;font-size:10px}#legend{font-size:12px;color:#52677a}#msg{white-space:pre-wrap}small{color:#52677a}audio{width:100%}</style><header><strong>AIPe — SISTEMA DE ENTREVISTAS</strong><br>Roteiro semiestruturado · V3.2</header><main><section id="login"><label>Perfil</label><select id="grupo"><option value="PROFESSOR">Professor</option><option value="DIRETOR">Diretor</option><option value="COORDENADOR">Coordenador</option><option value="ASSESSOR">Assessor</option></select><label>Chave individual</label><input id="chave" type="password" maxlength="5" autocomplete="off"><label>Modalidade</label><select id="modalidade"><option value="MEDIADA">Mediada</option><option value="AUTONOMA">Autônoma</option></select><label><input id="consent" type="checkbox" style="width:auto"> Autorizo a gravação das minhas respostas.</label><button id="entrar">Iniciar ou continuar entrevista</button></section><section id="work" hidden><strong id="who"></strong><p id="summary"></p><p id="legend">Verde: respondida · Amarelo: não respondida · Azul: envio pendente</p><div id="list" aria-label="Questões"></div><label>Questão principal</label><h3 id="central"></h3><div id="deep" hidden><label for="quest">Aprofundamentos opcionais</label><select id="quest"></select></div><h3 id="enunciado"></h3><p id="clock">00:00</p><button id="start">Iniciar gravação</button><button id="pause" disabled>Pausar gravação</button><button id="stop" disabled>Finalizar gravação</button><audio id="player" controls hidden></audio><button id="retry">Verificar e retomar pendências</button><button id="backup" hidden>Baixar áudio pendente</button><button id="finish">Finalizar entrevista</button></section><section id="msg" role="status">Aguardando identificação.</section></main><script>const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwTi2WuNru02OnoMhLJsGqBU_aaOgNSdxjDplsI6b-HwiU-u65RFdoUuh5utGMwSEaP/exec";
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIPe V3.3</title><style>body{font:16px system-ui;background:#edf3f8;color:#17365d;margin:0}header{background:#17365d;color:white;padding:20px;text-align:center}main{max-width:680px;margin:auto;padding:14px}section{background:white;border-radius:12px;padding:18px;margin-bottom:14px}label{display:block;margin:12px 0 5px}input,select,button{font:inherit;padding:12px;border-radius:8px;box-sizing:border-box;width:100%;border:1px solid #b6c6d5}button{background:#17365d;color:white;margin-top:10px;cursor:pointer}button:disabled{opacity:.45}#start,#pause.resuming{background:#2563eb}#pause{background:#a66c08}#stop{background:#16803d}#msg{white-space:pre-wrap}small{color:#52677a}audio{width:100%}#captureHealth{background:#f1f6fb;border:1px solid #c1d4e7;border-radius:8px;padding:12px;margin:12px 0}#captureHealth p{margin:6px 0;font-size:14px}#micMeter{width:100%;height:14px;accent-color:#16803d}#audioWarning{color:#8b3102;background:#fff0c9;padding:9px;border-radius:6px;white-space:pre-wrap}#lastDownload,#retryLocal{background:#fff;color:#17365d}</style><header><strong>AIPe — SISTEMA DE ENTREVISTAS</strong><br>Roteiro semiestruturado · V3.3</header><main><section id="login"><label>Perfil</label><select id="grupo"><option value="PROFESSOR">Professor</option><option value="DIRETOR">Diretor</option><option value="COORDENADOR">Coordenador</option><option value="ASSESSOR">Assessor</option></select><label>Chave individual</label><input id="chave" type="password" maxlength="5" autocomplete="off"><label>Modalidade</label><select id="modalidade"><option value="MEDIADA">Mediada</option><option value="AUTONOMA">Autônoma</option></select><label><input id="consent" type="checkbox" style="width:auto"> Autorizo a gravação das minhas respostas.</label><button id="entrar">Iniciar ou continuar entrevista</button></section><section id="work" hidden><strong id="who"></strong><label>Questão</label><select id="quest"></select><h3 id="enunciado"></h3><p id="clock">00:00</p><button id="start">🎙 Iniciar resposta</button><button id="pause" disabled>Pausar / retomar</button><button id="stop" disabled>Finalizar resposta</button><div id="captureHealth" hidden><p id="micStatus" aria-live="polite"></p><meter id="micMeter" min="0" max="100" low="15" optimum="70" value="0" aria-label="Nível de captação do microfone"></meter><p id="screenStatus"></p><p id="audioWarning" hidden role="alert"></p></div><audio id="player" controls hidden></audio><button id="lastDownload" hidden>Baixar última gravação</button><button id="retryLocal" hidden>Tentar guardar novamente</button><button id="retry">Verificar / reenviar pendências</button><button id="backup" hidden>Baixar áudio pendente</button><button id="later">Salvar e continuar depois</button><button id="finish">Finalizar entrevista</button><p id="summary"></p><div id="list"></div></section><section id="msg" role="status">Aguardando identificação.</section></main><script>const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwTi2WuNru02OnoMhLJsGqBU_aaOgNSdxjDplsI6b-HwiU-u65RFdoUuh5utGMwSEaP/exec";
 const blocosBase = [
 
 {
@@ -137,27 +137,414 @@ comuns:[]
 
 
 
-const $=id=>document.getElementById(id); let closed=false; let finishing=false; let db, session, questions=[], saved=new Set(), rec, stream, busy=false, sending=false, timer, started, preview, lastBlob;
-const mainId=id=>id.split('_')[0];
-const mainQuestions=()=>questions.filter(q=>!q.id.includes('_'));
-function selectQuestion(id){let root=mainId(id);let opts=questions.filter(q=>mainId(q.id)===root);$('quest').replaceChildren();for(let q of opts){let o=document.createElement('option');o.value=q.id;o.textContent=q.id===root?'Responder questão principal':q.text;$('quest').append(o)}$('quest').value=id;$('deep').hidden=opts.length===1;$('player').hidden=true;}
+const $=id=>document.getElementById(id); let closed=false, finishing=false; let db, session, questions=[], saved=new Set(), busy=false, sending=false, preview, lastBlob;
 function msg(t){$('msg').textContent=t}
 function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open('AIPE_V2_QUEUE',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 function store(mode,fn){return new Promise((ok,no)=>{let tx=db.transaction('audio',mode),r=fn(tx.objectStore('audio'));tx.oncomplete=()=>ok(r.result);tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error)})}
-const all=()=>store('readonly',s=>s.getAll());const put=x=>store('readwrite',s=>s.put(x));const del=id=>store('readwrite',s=>s.delete(id));
+const all=()=>store('readonly',s=>s.getAll());const put=x=>store('readwrite',s=>s.add(x));const del=id=>store('readwrite',s=>s.delete(id));
 async function api(acao,dados){let r=await fetch(URL_BACKEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao,dados}),redirect:'follow'});if(!r.ok)throw Error('HTTP '+r.status);let j=await r.json();if(!j.sucesso)throw Error(j.erro||'Falha no servidor');return j}
 function base64(blob){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>no(r.error);r.readAsDataURL(blob)})}
-function duration(ms){return new Date(ms).toISOString().slice(11,19)}
-async function render(){if(!session)return;let pending=(await all()).filter(x=>x.codigoParticipante===session.codigoParticipante);if(!session)return;let ids=new Set(pending.map(x=>x.codigoQuestao));let current=$('quest').value;let mains=mainQuestions();let count=mains.filter(q=>saved.has(q.id)).length;$('summary').textContent=`Questões principais: ${count} de ${mains.length} | Aprofundamentos respondidos: ${questions.filter(q=>q.id.includes("_")&&saved.has(q.id)).length} | Envios pendentes: ${pending.length}`;$('list').replaceChildren();for(let q of mains){let d=document.createElement('button');d.type='button';let state=ids.has(q.id)?'pending':saved.has(q.id)?'saved':'';d.className=state;d.textContent=q.id;let label=document.createElement('small');label.textContent=state==='pending'?'Envio pendente':state==='saved'?'Respondida':'Não respondida';d.append(label);d.setAttribute('aria-current',String(q.id===mainId(current)));d.disabled=busy;d.onclick=()=>{if(busy)return;selectQuestion(q.id);render();$('enunciado').scrollIntoView({block:'nearest'});};$('list').append(d)}$('start').disabled=busy||closed||saved.has(current)||ids.has(current);$('finish').disabled=busy||closed||sending||pending.length>0;$('quest').disabled=busy;$('retry').disabled=busy||sending;$('backup').hidden=!pending.length;$('central').textContent=questions.find(x=>x.id===mainId(current))?.text||'';$('enunciado').textContent=current.includes('_')?(questions.find(x=>x.id===current)?.text||''):'';for(let o of $('quest').options){let q=questions.find(x=>x.id===o.value);let base=o.value.includes('_')?q.text:'Responder questão principal';o.textContent=base+(ids.has(o.value)?' — Envio pendente':saved.has(o.value)?' — Respondida':'');}}
-async function nextPending(){if(!session||busy)return;let ids=new Set((await all()).filter(x=>x.codigoParticipante===session.codigoParticipante).map(x=>x.codigoQuestao));let q=mainQuestions().find(q=>!saved.has(q.id)&&!ids.has(q.id));if(q)selectQuestion(q.id);await render();}
-async function sync(){if(sending||!session||finishing)return;sending=true;try{await render();let j=await api('statusRespostasV2',session);closed=j.situacao==='CONCLUÍDA';saved=new Set(j.respostas.map(x=>x.codigoQuestao));for(let x of (await all()).filter(x=>x.codigoParticipante===session.codigoParticipante)){{msg('Enviando '+x.id+' ao Drive…');await api('salvarRespostaV2',{...session,codigoQuestao:x.codigoQuestao,enunciado:x.enunciado,duracao:x.duracao,mimeType:x.blob.type,audioBase64:await base64(x.blob),gravacaoAutorizada:'SIM'});saved.add(x.codigoQuestao)}await del(x.id);await render()}msg('Envios conferidos.')}catch(e){msg('Envio não confirmado. Áudios pendentes preservados no celular. '+e.message)}finally{sending=false;await render()}}
-$('entrar').onclick=async()=>{try{let g=$('grupo').value;if(!$('chave').value||!$('consent').checked)throw Error('Confira chave e autorização.');$('entrar').disabled=true;db=await openDB();session={chave:$('chave').value.trim().toUpperCase(),grupo:g,modalidade:$('modalidade').value,gravacaoAutorizada:'SIM'};let j=await api('iniciarV3',session);let c=j.codigoParticipante;if(!c)throw Error('Backend desatualizado.');session.codigoParticipante=c;session.modalidade=j.modalidade;closed=j.situacao==='CONCLUÍDA';saved=new Set(j.respostas.map(x=>x.codigoQuestao));questions=[];for(let b of blocosBase){let id='Q'+String(b.ordem).padStart(2,'0');questions.push({id,text:b.central});let a=[...(b.comuns||[]),...(b[{DIRETOR:'diretor',ASSESSOR:'assessor',COORDENADOR:'coordenador'}[g]]||[])];a.forEach((text,i)=>questions.push({id:id+'_A'+String(i+1).padStart(2,'0'),text}))}$('who').textContent=c+' — '+g;$('login').hidden=true;$('work').hidden=false;$('chave').value='';let pend=new Set((await all()).filter(x=>x.codigoParticipante===c).map(x=>x.codigoQuestao));selectQuestion((mainQuestions().find(q=>!saved.has(q.id)&&!pend.has(q.id))||mainQuestions()[0]).id);await render();sync()}catch(e){session=null;msg(e.message)}finally{$('entrar').disabled=false}};
-$('quest').onchange=()=>{ $('player').hidden=true;render()};$('retry').onclick=async()=>{await sync();await nextPending()};window.addEventListener('online',sync);setInterval(()=>{if(session)sync()},45000);
-$('start').onclick=async()=>{if(busy||closed||$('start').disabled)return;busy=true;await render();try{let q=questions.find(x=>x.id===$('quest').value);stream=await navigator.mediaDevices.getUserMedia({audio:true});try{rec=new MediaRecorder(stream,{audioBitsPerSecond:48000})}catch{rec=new MediaRecorder(stream)}let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=async()=>{clearInterval(timer);stream.getTracks().forEach(t=>t.stop());let blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});lastBlob=blob;try{if(!blob.size)throw Error('Áudio vazio');await put({id:session.codigoParticipante+'_'+q.id,codigoParticipante:session.codigoParticipante,codigoQuestao:q.id,enunciado:q.text,duracao:duration(performance.now()-started),blob});if(preview)URL.revokeObjectURL(preview);preview=URL.createObjectURL(blob);$('player').src=preview;$('player').hidden=false;msg('Resposta preservada no celular. Pode selecionar outra questão.');busy=false;await render();sync()}catch(e){msg('Falha no armazenamento local. Baixe o áudio antes de continuar: '+e.message);$('backup').hidden=false;}};rec.start(1000);started=performance.now();timer=setInterval(()=>$('clock').textContent=duration(performance.now()-started),250);$('pause').textContent='Pausar gravação';$('pause').classList.remove('resuming');$('pause').disabled=false;$('stop').disabled=false;msg('Gravando '+q.id)}catch(e){stream?.getTracks().forEach(t=>t.stop());busy=false;msg(e.message);await render()}};
-$('stop').onclick=()=>{if(['recording','paused'].includes(rec?.state)){rec.stop();$('pause').disabled=true;$('stop').disabled=true}};
-$('backup').onclick=async()=>{let x=(await all()).find(x=>x.codigoParticipante===session.codigoParticipante);let blob=busy&&lastBlob?lastBlob:x?.blob;if(!blob)return;let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=(busy?session.codigoParticipante+'_'+$('quest').value:x.id)+'.'+(blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm');a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};
+function duration(ms){let s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+async function render(){if(!session)return;let current=session;let pending=(await all()).filter(x=>x.codigoParticipante===current.codigoParticipante);if(session!==current)return;let ids=new Set(pending.map(x=>x.codigoQuestao));$('summary').textContent=`Salvas no Drive: ${saved.size} | Pendentes no celular: ${pending.length}`;$('list').replaceChildren();for(let q of questions){let d=document.createElement('div');d.textContent=q.id+' — '+(saved.has(q.id)?'Salvo no Drive':ids.has(q.id)?'Pendente de envio':'Não gravado');$('list').append(d)}let q=$('quest').value;$('start').disabled=busy||closed||finishing||saved.has(q)||ids.has(q);$('later').disabled=busy||closed||sending||finishing;$('finish').disabled=busy||closed||sending||finishing||pending.length>0;$('quest').disabled=busy||finishing;$('retry').disabled=busy||sending||finishing;$('backup').hidden=!pending.length; $('enunciado').textContent=questions.find(x=>x.id===q)?.text||'';}
+async function sync(allowFinishing=false){
+ if(sending||!session||(finishing&&!allowFinishing))return false;
+ sending=true;
+ try{
+  await render();
+  let j=await api('statusRespostasV2',session);
+  closed=j.situacao==='CONCLUÍDA';saved=new Set(j.respostas.map(x=>x.codigoQuestao));
+  for(let x of (await all()).filter(x=>x.codigoParticipante===session.codigoParticipante)){
+   msg('Enviando '+x.id+' ao Drive…');
+   await api('salvarRespostaV2',{...session,codigoQuestao:x.codigoQuestao,enunciado:x.enunciado,duracao:x.duracao,mimeType:x.blob.type,audioBase64:await base64(x.blob),gravacaoAutorizada:'SIM'});
+   saved.add(x.codigoQuestao);await del(x.id);await render();
+  }
+  msg('Envios conferidos.');return true;
+ }catch(e){msg('Envio não confirmado. Áudios pendentes preservados no celular. '+e.message);return false}
+ finally{sending=false;await render()}
+}
+$('entrar').onclick=async()=>{try{let g=$('grupo').value;if(!$('chave').value||!$('consent').checked)throw Error('Confira chave e autorização.');$('entrar').disabled=true;db=await openDB();session={chave:$('chave').value.trim().toUpperCase(),grupo:g,modalidade:$('modalidade').value,gravacaoAutorizada:'SIM'};let j=await api('iniciarV3',session);let c=j.codigoParticipante;if(!c)throw Error('Backend desatualizado.');session.codigoParticipante=c;session.modalidade=j.modalidade;closed=j.situacao==='CONCLUÍDA';saved=new Set(j.respostas.map(x=>x.codigoQuestao));questions=[];for(let b of blocosBase){let id='Q'+String(b.ordem).padStart(2,'0');questions.push({id,text:b.central});let a=[...(b.comuns||[]),...(b[{DIRETOR:'diretor',ASSESSOR:'assessor',COORDENADOR:'coordenador'}[g]]||[])];a.forEach((text,i)=>questions.push({id:id+'_A'+String(i+1).padStart(2,'0'),text}))}$('quest').replaceChildren();for(let q of questions){let o=document.createElement('option');o.value=q.id;o.textContent=q.id+' — '+q.text;$('quest').append(o)}$('who').textContent=c+' — '+g;$('login').hidden=true;$('work').hidden=false;$('chave').value='';let pend=new Set((await all()).filter(x=>x.codigoParticipante===c).map(x=>x.codigoQuestao));$('quest').value=(questions.find(q=>!saved.has(q.id)&&!pend.has(q.id))||questions[0]).id;await render();sync()}catch(e){session=null;msg(e.message)}finally{$('entrar').disabled=false}};
+$('quest').onchange=()=>{$('player').hidden=true;render()};$('retry').onclick=()=>sync();window.addEventListener('online',()=>sync());setInterval(()=>{if(session)sync()},45000);
+// AIPe — finalização local de WebM/Opus: conserva os pacotes, cria duração e índice.
+// Formatos não reconhecidos permanecem intactos; a gravação nunca é recodificada.
+async function finalizarWebM(blob) {
+  const b = new Uint8Array(await blob.arrayBuffer());
+  const fail = m => { throw new Error(m); };
+  const idBytes = id => Uint8Array.from(id.toString(16).padStart(id.toString(16).length+(id.toString(16).length%2),'0').match(/../g).map(x=>parseInt(x,16)));
+  const vint = (p, id=false) => {
+    if(p>=b.length || !b[p]) fail('VINT inválido');
+    let n=1, mask=128;
+    while(!(b[p]&mask)){n++;mask>>=1}
+    if(n>(id?4:8)||p+n>b.length) fail('VINT incompleto');
+    let v=BigInt(id?b[p]:b[p]&(mask-1));
+    for(let i=1;i<n;i++)v=(v<<8n)|BigInt(b[p+i]);
+    let unknown=!id&&v===((1n<<BigInt(7*n))-1n);
+    if(!unknown&&v>BigInt(Number.MAX_SAFE_INTEGER)) fail('Elemento excessivo');
+    return {v:Number(v),n,unknown};
+  };
+  function element(p,limit) {
+    let i=vint(p,true),s=vint(p+i.n);
+    let data=p+i.n+s.n,end=s.unknown?limit:data+s.v;
+    if(data>limit||end>limit)fail('Elemento truncado');
+    return {id:i.v,p,data,end,unknown:s.unknown};
+  }
+  function children(start,end){
+    let out=[];for(let p=start;p<end;){let e=element(p,end);if(e.unknown)fail('Elemento interno de tamanho indeterminado');out.push(e);p=e.end}
+    return out;
+  }
+  const raw=e=>b.subarray(e.p,e.end);
+  const body=e=>b.subarray(e.data,e.end);
+  const uint=e=>{
+    if(e.end-e.data>8||e.end===e.data)fail('Inteiro inválido');
+    let n=0;for(let x of body(e))n=n*256+x;
+    if(!Number.isSafeInteger(n))fail('Inteiro excessivo');return n;
+  };
+  const pack=parts=>{let size=parts.reduce((n,p)=>n+p.length,0),out=new Uint8Array(size),p=0;for(let x of parts){out.set(x,p);p+=x.length}return out};
+  function intBytes(v,n=0){
+    if(!Number.isSafeInteger(v)||v<0)fail('Valor inválido');
+    let x=BigInt(v);if(!n){n=1;while(x>=(1n<<BigInt(8*n)))n++}
+    let a=new Uint8Array(n);for(let i=n-1;i>=0;i--){a[i]=Number(x&255n);x>>=8n}if(x)fail('Valor não cabe');return a;
+  }
+  function sizeBytes(v){
+    let n=1,x=BigInt(v);while(x>=((1n<<BigInt(7*n))-1n))n++;
+    return intBytes(Number(x+(1n<<BigInt(7*n))),n);
+  }
+  const el=(id,...parts)=>{let d=pack(parts);return pack([idBytes(id),sizeBytes(d.length),d])};
+  const ue=(id,v,n)=>el(id,intBytes(v,n));
+  const fl=(id,v)=>{let a=new Uint8Array(8);new DataView(a.buffer).setFloat64(0,v,false);return el(id,a)};
+  const SEG=0x18538067, INFO=0x1549a966, TRACKS=0x1654ae6b, CLUSTER=0x1f43b675, CUES=0x1c53bb6b, SEEK=0x114d9b74;
+  const topIds=new Set([INFO,TRACKS,CLUSTER,CUES,SEEK,0x1254c367,0x1043a770,0x1941a469]);
+  const hdr=element(0,b.length);if(hdr.id!==0x1a45dfa3||hdr.unknown)fail('Cabeçalho WebM ausente');
+  const seg=element(hdr.end,b.length);if(seg.id!==SEG||seg.end!==b.length)fail('Segmento WebM inválido');
+  let parts=[],info,tracks,clusters=[];
+  for(let p=seg.data;p<seg.end;){
+    let e=element(p,seg.end);
+    if(e.unknown){
+      if(e.id!==CLUSTER)fail('Elemento de tamanho indeterminado');
+      let q=e.data;
+      while(q<seg.end){let ch=element(q,seg.end);if(topIds.has(ch.id))break;if(ch.unknown)fail('Cluster incompleto');q=ch.end}
+      e.end=q;
+    }
+    if(e.id===INFO){if(info)fail('Info duplicado');info=e}
+    else if(e.id===TRACKS){if(tracks)fail('Tracks duplicado');tracks=e}
+    else if(e.id===CLUSTER){clusters.push(e)}
+    else if(![SEEK,CUES,0xec,0xbf,0x1254c367].includes(e.id))fail('WebM não reconhecido');
+    if([INFO,TRACKS,CLUSTER,0x1254c367].includes(e.id))parts.push(e);
+    p=e.end;
+  }
+  if(!info||!tracks||!clusters.length)fail('WebM sem áudio');
+  const ic=children(info.data,info.end);
+  const scaleEl=ic.find(e=>e.id===0x2ad7b1),scale=scaleEl?uint(scaleEl):1000000;
+  if(!scale)fail('Escala de tempo inválida');
+  const entries=children(tracks.data,tracks.end).filter(e=>e.id===0xae);
+  if(entries.length!==1)fail('Apenas áudio de uma faixa');
+  const tc=children(entries[0].data,entries[0].end);
+  const trackEl=tc.find(e=>e.id===0xd7),type=tc.find(e=>e.id===0x83),codec=tc.find(e=>e.id===0x86);
+  if(!trackEl||!type||uint(type)!==2||!codec||new TextDecoder().decode(body(codec))!=='A_OPUS')fail('Áudio não é Opus');
+  const track=uint(trackEl);
+  let endTick=0,lastCue=-Infinity,points=[],clusterData=new Map();
+  function opusDuration(p,end){
+    if(p>=end)fail('Pacote Opus vazio');
+    const toc=b[p],cfg=toc>>3, code=toc&3;
+    let frame=cfg>=16?2.5*(1<<(cfg&3)):cfg>=12?10*(1<<(cfg&1)):[10,20,40,60][cfg&3];
+    let count=code===0?1:code===3?(p+1<end?b[p+1]&63:0):2;
+    if(!count||frame*count>120)fail('Duração Opus inválida');
+    return frame*count*1000000/scale;
+  }
+  for(let c of clusters){
+    const cc=children(c.data,c.end),ts=cc.find(e=>e.id===0xe7);
+    if(!ts||cc.some(e=>[0xa7,0xab,0x5854].includes(e.id)))fail('Cluster não suportado');
+    const t=uint(ts);let first=true;
+    for(let outer of cc){
+      let block=outer,discard=0;
+      if(outer.id===0xa0){
+        const bc=children(outer.data,outer.end);block=bc.find(x=>x.id===0xa1);
+        let dp=bc.find(x=>x.id===0x75a2);
+        if(dp&&b[dp.data]<128)discard=uint(dp)/scale;
+        if(!block)fail('BlockGroup inválido');
+      }else if(outer.id!==0xa3)continue;
+      const tr=vint(block.data),p=block.data+tr.n;
+      if(tr.unknown||tr.v!==track||p+3>=block.end||b[p+2]&6)fail('Bloco/lacing não suportado');
+      let rel=(b[p]<<8)|b[p+1];if(rel&32768)rel-=65536;
+      let time=t+rel;if(time<0)fail('Tempo negativo');
+      endTick=Math.max(endTick,time+opusDuration(p+3,block.end)-discard);
+      if(first||time-lastCue>=500000000/scale){
+        points.push({time,cluster:c,relative:outer.p-c.data});lastCue=time;first=false;
+      }
+    }
+    // Mantém exatamente o conteúdo do cluster, apenas fecha seu tamanho EBML.
+    clusterData.set(c,el(CLUSTER,body(c)));
+  }
+  if(!points.length||!(endTick>0))fail('Sem pacotes Opus');
+  const newInfo=el(INFO,...ic.filter(e=>e.id!==0x4489&&e.id!==0xbf).map(raw),fl(0x4489,endTick));
+  function seekHead(entries){
+    return el(SEEK,...entries.map(([id,offset])=>el(0x4dbb,el(0x53ab,idBytes(id)),ue(0x53ac,offset,8))));
+  }
+  const headSize=seekHead([[INFO,0],[TRACKS,0],[CUES,0]]).length;
+  let offset=headSize,positions=new Map(),out=[];
+  for(let e of parts){
+    positions.set(e,offset);
+    let data=e.id===INFO?newInfo:e.id===CLUSTER?clusterData.get(e):raw(e);
+    offset+=data.length;out.push(data);
+  }
+  points.sort((a,b)=>a.time-b.time);
+  let cuePoints=points.map(p=>el(0xbb,ue(0xb3,p.time),el(0xb7,ue(0xf7,track),ue(0xf1,positions.get(p.cluster)),ue(0xf0,p.relative))));
+  // Evita espalhar milhares de argumentos na pilha em gravações extensas.
+  const cues=el(CUES,pack(cuePoints));
+  const head=seekHead([[INFO,positions.get(info)],[TRACKS,positions.get(tracks)],[CUES,offset]]);
+  if(head.length!==headSize)fail('Índice inconsistente');
+  const len=head.length+out.reduce((n,p)=>n+p.length,0)+cues.length;
+  return {blob:new Blob([raw(hdr),idBytes(SEG),sizeBytes(len),head,...out,cues],{type:'audio/webm'}),ms:endTick*scale/1000000,cues:points.length};
+}
+
+// Controle da captura, da suspensão da tela e da confirmação local.
+let capture=null, lastRecord=null, lastDownloadId='';
+const quality = (id,text)=>{$(id).textContent=text};
+function trackWarning(c,text){
+  if(c.warnings.has(text))return;
+  c.warnings.add(text);
+  quality('audioWarning',Array.from(c.warnings).join('\n'));
+  $('audioWarning').hidden=false;
+}
+function stopClock(c){
+  if(c.activeSince!==null){c.elapsed+=performance.now()-c.activeSince;c.activeSince=null}
+}
+function activeMs(c){return c.elapsed+(c.activeSince===null?0:performance.now()-c.activeSince)}
+function updateClock(c){$('clock').textContent=duration(Math.max(0,activeMs(c)))}
+async function lockScreen(c){
+  if(c!==capture||c.recorder?.state!=='recording'||document.hidden||c.wake||c.wakeInFlight)return;
+  if(!navigator.wakeLock){quality('screenStatus','Tela ativa automática indisponível: não deixe o aparelho bloquear.');return}
+  c.wakeInFlight=true;c.lastWakeAttempt=performance.now();
+  try{
+    const lock=await navigator.wakeLock.request('screen');
+    if(c!==capture||c.recorder?.state!=='recording'||document.hidden){await lock.release();return}
+    c.wake=lock;c.hadWake=true;quality('screenStatus','Tela ativa: proteção solicitada e concedida.');
+    lock.addEventListener('release',()=>{
+      if(c.wake===lock)c.wake=null;
+      if(c===capture&&c.recorder?.state==='recording'){
+        quality('screenStatus','Proteção da tela suspensa. Mantenha a tela ligada.');
+      }
+    });
+  }catch{if(c===capture)quality('screenStatus','Não foi possível manter a tela ativa. Mantenha-a ligada manualmente.')}
+  finally{c.wakeInFlight=false;}
+}
+function releaseScreen(c){
+  const lock=c.wake;c.wake=null;
+  if(lock&&!lock.released)lock.release().catch(()=>{});
+}
+function micTick(c){
+  if(c!==capture)return;
+  updateClock(c);
+  if(c.recorder?.state!=='recording'){
+    $('micMeter').value=0;return;
+  }
+  const now=performance.now();
+  if(c.hadWake&&!c.wake&&!document.hidden&&now-c.lastWakeAttempt>10000)lockScreen(c);
+  if(c.lastTick&&now-c.lastTick>3500)trackWarning(c,'O monitoramento ficou temporariamente suspenso. Confira o áudio antes de prosseguir.');
+  c.lastTick=now;
+  if(c.track?.muted||c.track?.readyState==='ended'){
+    $('micMeter').value=0;quality('micStatus','Microfone interrompido.');
+    trackWarning(c,'Interrupção do microfone detectada. Confira a gravação.');return;
+  }
+  if(!c.analyser||c.context?.state!=='running'){
+    quality('micStatus','Monitor de nível indisponível; confira a reprodução.');return;
+  }
+  c.analyser.getFloatTimeDomainData(c.samples);
+  let sum=0;
+  for(let v of c.samples)sum+=v*v;
+  let rms=Math.sqrt(sum/c.samples.length),dbfs=20*Math.log10(Math.max(rms,1e-8));
+  $('micMeter').value=Math.max(0,Math.min(100,(dbfs+60)*100/60));
+  if(rms>=0.003){
+    c.quietSince=null;c.hadSignal=true;
+    quality('micStatus','Sinal de áudio detectado');
+  }else{
+    if(c.quietSince===null)c.quietSince=now;
+    if(now-c.quietSince>=8000){
+      quality('micStatus','Sinal muito baixo há pelo menos 8 s.');
+      trackWarning(c,'Foi detectado um período de sinal muito baixo ou ausente. Pode ser uma pausa natural; confira a gravação.');
+    }else quality('micStatus','Aguardando sinal de voz…');
+  }
+}
+function cleanupCapture(c){
+  clearInterval(c.timer);stopClock(c);releaseScreen(c);
+  if(c.stream)c.stream.getTracks().forEach(t=>t.stop());
+  if(c.context&&c.context.state!=='closed')c.context.close().catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{
+  const c=capture;if(!c||c.recorder?.state!=='recording')return;
+  if(document.hidden){
+    trackWarning(c,'A tela foi apagada ou o aplicativo saiu do primeiro plano durante a gravação. Confira se toda a resposta foi captada.');
+    quality('screenStatus','Tela fora do primeiro plano.');
+  }else{
+    c.lastTick=performance.now();
+    if(c.context?.state==='suspended')c.context.resume().catch(()=>{});
+    lockScreen(c);
+  }
+});
+function showPlayback(blob,id){
+  const player=$('player');
+  if(preview)URL.revokeObjectURL(preview);
+  preview=URL.createObjectURL(blob);
+  player.src=preview;player.hidden=false;
+  lastBlob=blob;lastDownloadId=id;
+  $('lastDownload').hidden=false;
+  $('lastDownload').textContent='Baixar última gravação — '+id;
+}
+async function persistRecording(){
+  if(!lastRecord)return;
+  $('retryLocal').disabled=true;
+  try{
+    await put(lastRecord);
+  }catch(e){
+    msg('Não foi possível guardar no aparelho. O áudio ainda está nesta página. Baixe a última gravação ou tente guardar novamente antes de sair: '+e.message);
+    $('retryLocal').hidden=false;$('retryLocal').disabled=false;return;
+  }
+  lastRecord=null;busy=false;
+  $('retryLocal').hidden=true;$('retryLocal').disabled=false;
+  msg('Resposta preservada no aparelho. Envio ao Drive em seguida.');
+  await render();sync();
+}
+function downloadLocal(blob,id){
+  if(!blob)return;
+  let a=document.createElement('a'),u=URL.createObjectURL(blob);
+  a.href=u;a.download=id+'.'+(blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm');
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+}
+$('lastDownload').onclick=()=>downloadLocal(lastBlob,lastDownloadId);
+$('retryLocal').onclick=persistRecording;
+async function finishCapture(c){
+  if(c.finished)return;c.finished=true;
+  if(c!==capture)return;
+  if(!c.stopRequested)trackWarning(c,'A gravação terminou sem o comando Finalizar. Confira o áudio disponível.');
+  if(c.analyser&&c.context?.state==='running'&&!c.hadSignal)
+    trackWarning(c,'Nenhum sinal de voz acima do limite de monitoramento foi detectado. Confira o áudio.');
+  cleanupCapture(c);capture=null;
+  $('lastDownload').disabled=false;$('backup').disabled=false;
+  $('pause').disabled=true;$('stop').disabled=true;
+  $('micMeter').value=0;quality('micStatus','Gravação encerrada');
+  quality('screenStatus','Proteção da tela encerrada.');
+  const rawBlob=new Blob(c.chunks,{type:c.recorder.mimeType||c.chunks[0]?.type||'audio/webm'});
+  c.chunks=[];
+  if(!rawBlob.size){
+    busy=false;trackWarning(c,'Arquivo vazio: não foi possível obter áudio.');
+    msg('Gravação sem dados. Verifique o microfone e tente novamente.');await render();return;
+  }
+  let blob=rawBlob,ms=activeMs(c);
+  // Em qualquer falha do indexador, mantém o áudio original; não descarta respostas.
+  if(rawBlob.type.toLowerCase().includes('webm')){
+    try{
+      quality('micStatus','Preparando a duração e o índice do arquivo…');
+      const fixed=await finalizarWebM(rawBlob);blob=fixed.blob;ms=fixed.ms;
+      quality('micStatus','Áudio finalizado — '+duration(ms)+' (duração registrada no arquivo)');
+    }catch(e){
+      trackWarning(c,'Não foi possível criar o índice WebM. O áudio original foi preservado, mas pode não permitir avançar no reprodutor.');
+      quality('micStatus','Áudio original preservado — '+duration(ms)+' (tempo do gravador)');
+    }
+  }else quality('micStatus','Áudio finalizado — '+duration(ms)+' (tempo do gravador)');
+  $('clock').textContent=duration(ms);
+  const id=session.codigoParticipante+'_'+c.q.id;
+  lastRecord={id,codigoParticipante:session.codigoParticipante,codigoQuestao:c.q.id,enunciado:c.q.text,duracao:duration(ms),blob};
+  lastBlob=blob;lastDownloadId=id;
+  $('lastDownload').hidden=false;$('lastDownload').disabled=false;
+  try{showPlayback(blob,id)}catch{trackWarning(c,'Não foi possível preparar a reprodução nesta página. O arquivo será guardado normalmente.')}
+  await persistRecording();
+}
+$('start').onclick=async()=>{
+  if(busy||closed||$('start').disabled)return;
+  busy=true;
+  const c={q:questions.find(x=>x.id===$('quest').value),chunks:[],elapsed:0,activeSince:null,quietSince:null,lastTick:0,hadSignal:false,warnings:new Set(),wake:null,finished:false,stopRequested:false};
+  capture=c;
+  $('lastDownload').disabled=true;$('backup').disabled=true;
+  $('captureHealth').hidden=false;$('audioWarning').hidden=true;$('audioWarning').textContent='';
+  $('micMeter').value=0;quality('micStatus','Solicitando o microfone…');
+  quality('screenStatus','Mantenha esta página aberta e a tela ligada.');$('clock').textContent='00:00';
+  // Cria o monitor durante o clique (alguns navegadores exigem interação direta).
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){c.context=new AC();c.context.resume().catch(()=>{})}
+  }catch{}
+  try{
+    await render();
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Este navegador não oferece gravação. Abra o link no Chrome ou em outro navegador compatível.');
+    c.stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    c.track=c.stream.getAudioTracks()[0];if(!c.track)throw Error('Microfone não encontrado.');
+    const options={audioBitsPerSecond:48000};
+    if(MediaRecorder.isTypeSupported?.('audio/webm;codecs=opus'))options.mimeType='audio/webm;codecs=opus';
+    try{c.recorder=new MediaRecorder(c.stream,options)}catch{c.recorder=new MediaRecorder(c.stream)}
+    const chosen=(c.recorder.mimeType||'').split(';')[0].toLowerCase();
+    if(chosen&&!['audio/webm','audio/ogg','audio/mp4'].includes(chosen))throw Error('Formato não compatível com o Drive do AIPe: '+chosen);
+    try{
+      if(c.context){
+        let source=c.context.createMediaStreamSource(c.stream);
+        c.analyser=c.context.createAnalyser();c.analyser.fftSize=2048;
+        source.connect(c.analyser);c.source=source;c.samples=new Float32Array(c.analyser.fftSize);
+        c.context.resume().catch(()=>{});
+      }
+    }catch{c.analyser=null}
+    c.track.addEventListener('mute',()=>{
+      if(capture===c&&c.recorder.state==='recording')trackWarning(c,'O dispositivo interrompeu o sinal do microfone. Confira a gravação.');
+    });
+    c.track.addEventListener('ended',()=>{
+      if(capture===c&&c.recorder.state==='recording')trackWarning(c,'O dispositivo encerrou o microfone.');
+    });
+    c.recorder.ondataavailable=e=>{if(e.data.size)c.chunks.push(e.data)};
+    c.recorder.onstop=()=>{finishCapture(c).catch(e=>{msg('Falha ao finalizar a gravação: '+e.message);console.error(e)})};
+    c.recorder.onerror=e=>{
+      trackWarning(c,'Erro do gravador: '+(e.error?.message||'interrupção')+'. O material disponível será preservado.');
+      if(c.recorder.state!=='inactive')try{c.recorder.stop()}catch{}
+    };
+    c.recorder.start(1000);c.activeSince=performance.now();
+    lockScreen(c);c.timer=setInterval(()=>micTick(c),250);micTick(c);
+    $('pause').textContent='Pausar gravação';$('pause').classList.remove('resuming');
+    $('pause').disabled=false;$('stop').disabled=false;msg('Gravando '+c.q.id+'. Mantenha o AIPe em primeiro plano.');
+  }catch(e){
+    cleanupCapture(c);capture=null;busy=false;
+    $('lastDownload').disabled=false;$('backup').disabled=false;
+    quality('micStatus','Gravação não iniciada.');quality('screenStatus','');
+    msg('Não foi possível iniciar: '+e.message);await render();
+  }
+};
+$('stop').onclick=()=>{
+  let c=capture;
+  if(c&&['recording','paused'].includes(c.recorder?.state)){
+    c.stopRequested=true;stopClock(c);c.recorder.stop();
+    $('pause').disabled=true;$('stop').disabled=true;msg('Finalizando o arquivo…');
+  }
+};
+$('pause').onclick=()=>{
+  let c=capture;if(!c)return;
+  if(c.recorder?.state==='recording'){
+    c.recorder.pause();stopClock(c);releaseScreen(c);updateClock(c);c.quietSince=null;c.lastTick=0;
+    $('pause').textContent='Retomar gravação';$('pause').classList.add('resuming');
+    quality('micStatus','Gravação pausada');quality('screenStatus','Proteção da tela pausada.');
+  }else if(c.recorder?.state==='paused'){
+    c.recorder.resume();c.activeSince=performance.now();c.lastTick=0;c.quietSince=null;
+    if(c.context?.state==='suspended')c.context.resume().catch(()=>{});
+    lockScreen(c);$('pause').textContent='Pausar gravação';$('pause').classList.remove('resuming');
+    quality('micStatus','Retomando a gravação…');
+  }
+};
+$('backup').onclick=async()=>{
+  let x=(await all()).find(x=>x.codigoParticipante===session.codigoParticipante);
+  if(x)downloadLocal(x.blob,x.id);
+};
+
 $('grupo').onchange=()=>{$('chave').value=''};
-$('pause').onclick=()=>{if(rec?.state==='recording'){rec.pause();$('pause').textContent='Retomar gravação';$('pause').classList.add('resuming')}else if(rec?.state==='paused'){rec.resume();$('pause').textContent='Pausar gravação';$('pause').classList.remove('resuming')}};
-async function encerrar(situacao){if(busy||sending||!session||finishing)return;try{await sync();finishing=true;$('finish').disabled=true;if((await all()).some(x=>x.codigoParticipante===session.codigoParticipante))throw Error('Ainda há áudios pendentes. Mantenha esta página e tente novamente.');if(situacao==='CONCLUÍDA'){let faltam=mainQuestions().filter(q=>!saved.has(q.id));if(!confirm(faltam.length?'Ainda há '+faltam.length+' questões principais sem resposta. Finalizar definitivamente?':'Finalizar definitivamente? Os aprofundamentos são opcionais.'))return;}await api('situacaoV3',{...session,situacao});session=null;$('work').hidden=true;$('login').hidden=false;msg(situacao==='CONCLUÍDA'?'Entrevista concluída.':'Entrevista salva. Retorne com o mesmo perfil e chave.')}catch(e){msg(e.message)}finally{finishing=false;await render()}}
-$('finish').onclick=()=>encerrar('CONCLUÍDA');window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue='';}});
+async function encerrar(situacao){
+ if(busy||sending||!session||finishing)return;
+ finishing=true;
+ try{
+  await render();
+  if(!await sync(true))throw Error('Não foi possível conferir o envio. Tente novamente antes de sair.');
+  if((await all()).some(x=>x.codigoParticipante===session.codigoParticipante))throw Error('Ainda há áudios pendentes. Mantenha esta página e tente novamente.');
+  if(situacao==='CONCLUÍDA'&&!confirm('Finalizar definitivamente? Questões sem resposta permanecerão pendentes.'))return;
+  await api('situacaoV3',{...session,situacao});
+  session=null;if(preview)URL.revokeObjectURL(preview);preview=null;lastBlob=null;lastDownloadId='';
+  $('player').removeAttribute('src');$('player').hidden=true;$('lastDownload').hidden=true;$('captureHealth').hidden=true;
+  $('work').hidden=true;$('login').hidden=false;
+  msg(situacao==='CONCLUÍDA'?'Entrevista concluída.':'Entrevista salva. Retorne com o mesmo perfil e chave.');
+ }catch(e){msg(e.message)}
+ finally{finishing=false;await render()}
+}
+$('later').onclick=()=>encerrar('INTERROMPIDA');$('finish').onclick=()=>encerrar('CONCLUÍDA');
+window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue='';}});
 </script></html>
