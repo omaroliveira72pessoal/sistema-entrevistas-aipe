@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIPe V3.3</title><style>body{font:16px system-ui;background:#edf3f8;color:#17365d;margin:0}header{background:#17365d;color:white;padding:20px;text-align:center}main{max-width:680px;margin:auto;padding:14px}section{background:white;border-radius:12px;padding:18px;margin-bottom:14px}label{display:block;margin:12px 0 5px}input,select,button{font:inherit;padding:12px;border-radius:8px;box-sizing:border-box;width:100%;border:1px solid #b6c6d5}button{background:#17365d;color:white;margin-top:10px;cursor:pointer}button:disabled{opacity:.45}#start,#pause.resuming{background:#2563eb}#pause{background:#a66c08}#stop{background:#16803d}#msg{white-space:pre-wrap}small{color:#52677a}audio{width:100%}#captureHealth{background:#f1f6fb;border:1px solid #c1d4e7;border-radius:8px;padding:12px;margin:12px 0}#captureHealth p{margin:6px 0;font-size:14px}#micMeter{width:100%;height:14px;accent-color:#16803d}#audioWarning{color:#8b3102;background:#fff0c9;padding:9px;border-radius:6px;white-space:pre-wrap}#lastDownload,#retryLocal{background:#fff;color:#17365d}</style><header><strong>AIPe — SISTEMA DE ENTREVISTAS</strong><br>Roteiro semiestruturado · V3.3</header><main><section id="login"><label>Perfil</label><select id="grupo"><option value="PROFESSOR">Professor</option><option value="DIRETOR">Diretor</option><option value="COORDENADOR">Coordenador</option><option value="ASSESSOR">Assessor</option></select><label>Chave individual</label><input id="chave" type="password" maxlength="5" autocomplete="off"><label>Modalidade</label><select id="modalidade"><option value="MEDIADA">Mediada</option><option value="AUTONOMA">Autônoma</option></select><label><input id="consent" type="checkbox" style="width:auto"> Autorizo a gravação das minhas respostas.</label><button id="entrar">Iniciar ou continuar entrevista</button></section><section id="work" hidden><strong id="who"></strong><label>Questão</label><select id="quest"></select><h3 id="enunciado"></h3><p id="clock">00:00</p><button id="start">🎙 Iniciar resposta</button><button id="pause" disabled>Pausar / retomar</button><button id="stop" disabled>Finalizar resposta</button><div id="captureHealth" hidden><p id="micStatus" aria-live="polite"></p><meter id="micMeter" min="0" max="100" low="15" optimum="70" value="0" aria-label="Nível de captação do microfone"></meter><p id="screenStatus"></p><p id="audioWarning" hidden role="alert"></p></div><audio id="player" controls hidden></audio><button id="lastDownload" hidden>Baixar última gravação</button><button id="retryLocal" hidden>Tentar guardar novamente</button><button id="retry">Verificar / reenviar pendências</button><button id="backup" hidden>Baixar áudio pendente</button><button id="later">Salvar e continuar depois</button><button id="finish">Finalizar entrevista</button><p id="summary"></p><div id="list"></div></section><section id="msg" role="status">Aguardando identificação.</section></main><script>const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwTi2WuNru02OnoMhLJsGqBU_aaOgNSdxjDplsI6b-HwiU-u65RFdoUuh5utGMwSEaP/exec";
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIPe V3.4</title><style>body{font:16px system-ui;background:#edf3f8;color:#17365d;margin:0}header{background:#17365d;color:white;padding:20px;text-align:center}main{max-width:680px;margin:auto;padding:14px}section{background:white;border-radius:12px;padding:18px;margin-bottom:14px}label{display:block;margin:12px 0 5px}input,select,button{font:inherit;padding:12px;border-radius:8px;box-sizing:border-box;width:100%;border:1px solid #b6c6d5}button{background:#17365d;color:white;margin-top:10px;cursor:pointer}button:disabled{opacity:.45}#start,#pause.resuming{background:#2563eb}#pause{background:#a66c08}#stop{background:#16803d}#msg{white-space:pre-wrap}small{color:#52677a}audio{width:100%}#captureHealth{background:#f1f6fb;border:1px solid #c1d4e7;border-radius:8px;padding:12px;margin:12px 0}#captureHealth p{margin:6px 0;font-size:14px}#micMeter{width:100%;height:14px;accent-color:#16803d}#audioWarning{color:#8b3102;background:#fff0c9;padding:9px;border-radius:6px;white-space:pre-wrap}#lastDownload,#retryLocal{background:#fff;color:#17365d}#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 16px}#list button{font-size:14px;padding:9px 3px;margin:0;min-height:54px;background:#fff1cc;color:#17365d;border:1px solid #d5c28b}#list button.saved{background:#e2f2e6;color:#16582e;border-color:#9bc8a5}#list button.pending{background:#dbeafe;color:#174b89;border-color:#a0c7ec}#list button[aria-current="true"]{outline:2px solid #17365d;outline-offset:1px}#list button small{display:block;font-size:11px;margin-top:3px;color:inherit}#central{background:#f1f6fb;border-left:4px solid #17365d;border-radius:5px;padding:14px;line-height:1.4;margin:4px 0 14px}#questLabel,#previewLabel{font-weight:600}#enunciado{font-size:17px;line-height:1.4}#summary{font-size:13px;color:#52677a}#previewLabel{font-size:14px;color:#17365d;margin:12px 0 4px}#legend{font-size:12px;color:#52677a}</style><header><strong>AIPe — SISTEMA DE ENTREVISTAS</strong><br>Roteiro semiestruturado · V3.4</header><main><section id="login"><label>Perfil</label><select id="grupo"><option value="PROFESSOR">Professor</option><option value="DIRETOR">Diretor</option><option value="COORDENADOR">Coordenador</option><option value="ASSESSOR">Assessor</option></select><label>Chave individual</label><input id="chave" type="password" maxlength="5" autocomplete="off"><label>Modalidade</label><select id="modalidade"><option value="MEDIADA">Mediada</option><option value="AUTONOMA">Autônoma</option></select><label><input id="consent" type="checkbox" style="width:auto"> Autorizo a gravação das minhas respostas.</label><button id="entrar">Iniciar ou continuar entrevista</button></section><section id="work" hidden><strong id="who"></strong><p id="summary"></p><label>Questões principais</label><div id="list" aria-label="Navegação das questões principais"></div><p id="legend">Verde: salva no Drive · Azul: envio pendente · Amarelo: não respondida</p><label id="centralLabel">Questão principal</label><h3 id="central" aria-live="polite"></h3><div id="deep" hidden><label id="questLabel" for="quest">Aprofundamentos opcionais</label><select id="quest"></select><h3 id="enunciado" hidden></h3></div><p id="clock">00:00</p><button id="start">🎙 Iniciar resposta</button><button id="pause" disabled>Pausar / retomar</button><button id="stop" disabled>Finalizar resposta</button><div id="captureHealth" hidden><p id="micStatus" aria-live="polite"></p><meter id="micMeter" min="0" max="100" low="15" optimum="70" value="0" aria-label="Nível de captação do microfone"></meter><p id="screenStatus"></p><p id="audioWarning" hidden role="alert"></p></div><p id="previewLabel" hidden></p><audio id="player" controls hidden></audio><button id="lastDownload" hidden>Baixar última gravação</button><button id="retryLocal" hidden>Tentar guardar novamente</button><button id="retry">Verificar / reenviar pendências</button><button id="backup" hidden>Baixar áudio pendente</button><button id="later">Salvar e continuar depois</button><button id="finish">Finalizar entrevista</button></section><section id="msg" role="status">Aguardando identificação.</section></main><script>const URL_BACKEND = "https://script.google.com/macros/s/AKfycbwTi2WuNru02OnoMhLJsGqBU_aaOgNSdxjDplsI6b-HwiU-u65RFdoUuh5utGMwSEaP/exec";
 const blocosBase = [
 
 {
@@ -46,7 +46,7 @@ coordenador:[
 {
 ordem:4,
 titulo:"CONCEPÇÕES SOBRE AVALIAÇÃO DA APRENDIZAGEM",
-central:"Na sua experiência, o que significa avaliar a aprendizagem dos estudantes?",
+central:"Conforme sua experiência na função, o que é, para você, avaliação da aprendizagem?",
 comuns:[
 "Como essa avaliação costuma acontecer no dia a dia da escola?",
 "Que informações essas avaliações fornecem sobre a aprendizagem dos estudantes?",
@@ -116,7 +116,7 @@ comuns:[
 {
 ordem:9,
 titulo:"REFLEXÃO FINAL SOBRE QUALIDADE DA ESCOLA",
-central:"O que, na sua visão, define hoje uma “escola de qualidade” para esta comunidade específica?",
+central:"O que, na sua visão, define hoje uma “escola de ensino de qualidade”?",
 comuns:[
 "Quais aspectos deveriam ser considerados para dizer que uma escola oferece uma educação de qualidade?",
 "Existe algum momento ou espaço em que professores, gestores, estudantes e famílias discutem o que consideram importante para a escola?",
@@ -145,7 +145,65 @@ const all=()=>store('readonly',s=>s.getAll());const put=x=>store('readwrite',s=>
 async function api(acao,dados){let r=await fetch(URL_BACKEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao,dados}),redirect:'follow'});if(!r.ok)throw Error('HTTP '+r.status);let j=await r.json();if(!j.sucesso)throw Error(j.erro||'Falha no servidor');return j}
 function base64(blob){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>no(r.error);r.readAsDataURL(blob)})}
 function duration(ms){let s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')}
-async function render(){if(!session)return;let current=session;let pending=(await all()).filter(x=>x.codigoParticipante===current.codigoParticipante);if(session!==current)return;let ids=new Set(pending.map(x=>x.codigoQuestao));$('summary').textContent=`Salvas no Drive: ${saved.size} | Pendentes no celular: ${pending.length}`;$('list').replaceChildren();for(let q of questions){let d=document.createElement('div');d.textContent=q.id+' — '+(saved.has(q.id)?'Salvo no Drive':ids.has(q.id)?'Pendente de envio':'Não gravado');$('list').append(d)}let q=$('quest').value;$('start').disabled=busy||closed||finishing||saved.has(q)||ids.has(q);$('later').disabled=busy||closed||sending||finishing;$('finish').disabled=busy||closed||sending||finishing||pending.length>0;$('quest').disabled=busy||finishing;$('retry').disabled=busy||sending||finishing;$('backup').hidden=!pending.length; $('enunciado').textContent=questions.find(x=>x.id===q)?.text||'';}
+// Navegação: apenas questões principais na sequência; aprofundamentos no bloco correspondente.
+const mainId=id=>String(id||'').split('_')[0];
+const mainQuestions=()=>questions.filter(q=>!q.id.includes('_'));
+function selectMain(id){
+ const q=mainQuestions().find(x=>x.id===id);if(!q)return;
+ const opts=questions.filter(x=>mainId(x.id)===id);
+ $('quest').replaceChildren();
+ for(const x of opts){const o=document.createElement('option');o.value=x.id;o.textContent=x.id===id?'Responder questão principal':x.text;$('quest').append(o)}
+ $('quest').value=id;
+ $('deep').hidden=opts.length===1;
+ $('centralLabel').textContent='Questão principal — '+id;
+ $('central').textContent=q.text;
+ $('enunciado').hidden=true;$('enunciado').textContent='';
+}
+async function advanceAfterSave(id){
+ // Não altera a navegação quando a gravação é um aprofundamento.
+ if(mainId(id)!==id||!session)return false;
+ const mains=mainQuestions(),i=mains.findIndex(x=>x.id===id);
+ if(i<0)return false;
+ const local=new Set((await all()).filter(x=>x.codigoParticipante===session.codigoParticipante).map(x=>x.codigoQuestao));
+ const next=mains.slice(i+1).find(q=>!saved.has(q.id)&&!local.has(q.id));
+ if(!next)return false;
+ selectMain(next.id);$('central').scrollIntoView({block:'nearest',behavior:'smooth'});return true;
+}
+async function render(){
+ if(!session)return;
+ const current=session,pending=(await all()).filter(x=>x.codigoParticipante===current.codigoParticipante);
+ if(session!==current)return;
+ const ids=new Set(pending.map(x=>x.codigoQuestao)),selected=$('quest').value,root=mainId(selected),mains=mainQuestions();
+ const completed=mains.filter(q=>saved.has(q.id)).length;
+ const localMains=mains.filter(q=>ids.has(q.id)&&!saved.has(q.id)).length;
+ const optional=questions.filter(q=>q.id.includes('_')&&saved.has(q.id)).length;
+ $('summary').textContent=`Principais no Drive: ${completed}/${mains.length} · Principais guardadas no celular: ${localMains} · Aprofundamentos no Drive: ${optional} · Envios pendentes: ${pending.length}`;
+ $('list').replaceChildren();
+ for(let q of mains){
+   let d=document.createElement('button');d.type='button';d.textContent=q.id;
+   let status=ids.has(q.id)?'pending':saved.has(q.id)?'saved':'';
+   d.className=status;
+   let small=document.createElement('small');small.textContent=status==='pending'?'Pendente de envio':status==='saved'?'Salva':'Não respondida';
+   d.appendChild(small);d.setAttribute('aria-current',String(root===q.id));d.disabled=busy||finishing;
+   d.onclick=()=>{if(busy||finishing)return;selectMain(q.id);render();$('central').scrollIntoView({block:'nearest'})};
+   $('list').append(d);
+ }
+ const q=questions.find(x=>x.id===selected);
+ $('centralLabel').textContent='Questão principal — '+root;
+ $('central').textContent=mains.find(x=>x.id===root)?.text||'';
+ $('enunciado').hidden=!selected.includes('_');
+ $('enunciado').textContent=selected.includes('_')?(q?.text||''):'';
+ for(let o of $('quest').options){
+  let x=questions.find(x=>x.id===o.value);
+  if(x)o.textContent=(o.value===root?'Responder questão principal':x.text)+(ids.has(o.value)?' — Envio pendente':saved.has(o.value)?' — Salva':'');
+ }
+ $('start').disabled=!q||busy||closed||finishing||saved.has(selected)||ids.has(selected);
+ $('later').disabled=busy||closed||sending||finishing;
+ $('finish').disabled=busy||closed||sending||finishing||pending.length>0;
+ $('quest').disabled=busy||finishing;
+ $('retry').disabled=busy||sending||finishing;
+ $('backup').hidden=!pending.length;
+}
 async function sync(allowFinishing=false){
  if(sending||!session||(finishing&&!allowFinishing))return false;
  sending=true;
@@ -162,8 +220,8 @@ async function sync(allowFinishing=false){
  }catch(e){msg('Envio não confirmado. Áudios pendentes preservados no celular. '+e.message);return false}
  finally{sending=false;await render()}
 }
-$('entrar').onclick=async()=>{try{let g=$('grupo').value;if(!$('chave').value||!$('consent').checked)throw Error('Confira chave e autorização.');$('entrar').disabled=true;db=await openDB();session={chave:$('chave').value.trim().toUpperCase(),grupo:g,modalidade:$('modalidade').value,gravacaoAutorizada:'SIM'};let j=await api('iniciarV3',session);let c=j.codigoParticipante;if(!c)throw Error('Backend desatualizado.');session.codigoParticipante=c;session.modalidade=j.modalidade;closed=j.situacao==='CONCLUÍDA';saved=new Set(j.respostas.map(x=>x.codigoQuestao));questions=[];for(let b of blocosBase){let id='Q'+String(b.ordem).padStart(2,'0');questions.push({id,text:b.central});let a=[...(b.comuns||[]),...(b[{DIRETOR:'diretor',ASSESSOR:'assessor',COORDENADOR:'coordenador'}[g]]||[])];a.forEach((text,i)=>questions.push({id:id+'_A'+String(i+1).padStart(2,'0'),text}))}$('quest').replaceChildren();for(let q of questions){let o=document.createElement('option');o.value=q.id;o.textContent=q.id+' — '+q.text;$('quest').append(o)}$('who').textContent=c+' — '+g;$('login').hidden=true;$('work').hidden=false;$('chave').value='';let pend=new Set((await all()).filter(x=>x.codigoParticipante===c).map(x=>x.codigoQuestao));$('quest').value=(questions.find(q=>!saved.has(q.id)&&!pend.has(q.id))||questions[0]).id;await render();sync()}catch(e){session=null;msg(e.message)}finally{$('entrar').disabled=false}};
-$('quest').onchange=()=>{$('player').hidden=true;render()};$('retry').onclick=()=>sync();window.addEventListener('online',()=>sync());setInterval(()=>{if(session)sync()},45000);
+$('entrar').onclick=async()=>{try{let g=$('grupo').value;if(!$('chave').value||!$('consent').checked)throw Error('Confira chave e autorização.');$('entrar').disabled=true;db=await openDB();session={chave:$('chave').value.trim().toUpperCase(),grupo:g,modalidade:$('modalidade').value,gravacaoAutorizada:'SIM'};let j=await api('iniciarV3',session);let c=j.codigoParticipante;if(!c)throw Error('Backend desatualizado.');session.codigoParticipante=c;session.modalidade=j.modalidade;closed=j.situacao==='CONCLUÍDA';saved=new Set(j.respostas.map(x=>x.codigoQuestao));questions=[];for(let b of blocosBase){let id='Q'+String(b.ordem).padStart(2,'0');questions.push({id,text:b.central});let a=[...(b.comuns||[]),...(b[{DIRETOR:'diretor',ASSESSOR:'assessor',COORDENADOR:'coordenador'}[g]]||[])];a.forEach((text,i)=>questions.push({id:id+'_A'+String(i+1).padStart(2,'0'),text}))}$('who').textContent=c+' — '+g;$('login').hidden=true;$('work').hidden=false;$('chave').value='';let pend=new Set((await all()).filter(x=>x.codigoParticipante===c).map(x=>x.codigoQuestao));selectMain((mainQuestions().find(q=>!saved.has(q.id)&&!pend.has(q.id))||mainQuestions()[0]).id);await render();sync()}catch(e){session=null;msg(e.message)}finally{$('entrar').disabled=false}};
+$('quest').onchange=()=>render();$('retry').onclick=()=>sync();window.addEventListener('online',()=>sync());setInterval(()=>{if(session)sync()},45000);
 // AIPe — finalização local de WebM/Opus: conserva os pacotes, cria duração e índice.
 // Formatos não reconhecidos permanecem intactos; a gravação nunca é recodificada.
 async function finalizarWebM(blob) {
@@ -385,6 +443,7 @@ function showPlayback(blob,id){
   if(preview)URL.revokeObjectURL(preview);
   preview=URL.createObjectURL(blob);
   player.src=preview;player.hidden=false;
+  $('previewLabel').textContent='Reprodução da última gravação — '+id;$('previewLabel').hidden=false;
   lastBlob=blob;lastDownloadId=id;
   $('lastDownload').hidden=false;
   $('lastDownload').textContent='Baixar última gravação — '+id;
@@ -398,9 +457,13 @@ async function persistRecording(){
     msg('Não foi possível guardar no aparelho. O áudio ainda está nesta página. Baixe a última gravação ou tente guardar novamente antes de sair: '+e.message);
     $('retryLocal').hidden=false;$('retryLocal').disabled=false;return;
   }
-  lastRecord=null;busy=false;
+  const completedId=lastRecord.codigoQuestao;
+  lastRecord=null;
   $('retryLocal').hidden=true;$('retryLocal').disabled=false;
-  msg('Resposta preservada no aparelho. Envio ao Drive em seguida.');
+  let advanced=false;
+  try{advanced=await advanceAfterSave(completedId)}catch(e){console.warn('Navegação automática indisponível',e)}
+  busy=false;
+  msg(advanced?'Resposta preservada. Próxima questão principal selecionada.':'Resposta preservada no aparelho. Envio ao Drive em seguida.');
   await render();sync();
 }
 function downloadLocal(blob,id){
@@ -453,6 +516,7 @@ $('start').onclick=async()=>{
   busy=true;
   const c={q:questions.find(x=>x.id===$('quest').value),chunks:[],elapsed:0,activeSince:null,quietSince:null,lastTick:0,hadSignal:false,warnings:new Set(),wake:null,finished:false,stopRequested:false};
   capture=c;
+  $('player').pause?.();$('player').hidden=true;$('previewLabel').hidden=true;
   $('lastDownload').disabled=true;$('backup').disabled=true;
   $('captureHealth').hidden=false;$('audioWarning').hidden=true;$('audioWarning').textContent='';
   $('micMeter').value=0;quality('micStatus','Solicitando o microfone…');
@@ -539,7 +603,7 @@ async function encerrar(situacao){
   if(situacao==='CONCLUÍDA'&&!confirm('Finalizar definitivamente? Questões sem resposta permanecerão pendentes.'))return;
   await api('situacaoV3',{...session,situacao});
   session=null;if(preview)URL.revokeObjectURL(preview);preview=null;lastBlob=null;lastDownloadId='';
-  $('player').removeAttribute('src');$('player').hidden=true;$('lastDownload').hidden=true;$('captureHealth').hidden=true;
+  $('player').removeAttribute('src');$('player').hidden=true;$('previewLabel').hidden=true;$('lastDownload').hidden=true;$('captureHealth').hidden=true;
   $('work').hidden=true;$('login').hidden=false;
   msg(situacao==='CONCLUÍDA'?'Entrevista concluída.':'Entrevista salva. Retorne com o mesmo perfil e chave.');
  }catch(e){msg(e.message)}
